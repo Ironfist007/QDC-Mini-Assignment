@@ -42,6 +42,16 @@ export class OrdersService {
     return ORDERS;
   }
 
+  getGarmentStatusSummary(): { [status: string]: number } {
+    return ORDERS.reduce<{ [status: string]: number }>((summary, order) => {
+      for (const garment of order.garments) {
+        summary[garment.status] = (summary[garment.status] ?? 0) + 1;
+      }
+
+      return summary;
+    }, {});
+  }
+
   findOne(id: string): Order | undefined {
     return ORDERS.find((o) => o.id === id);
   }
